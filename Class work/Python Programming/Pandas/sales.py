@@ -155,4 +155,80 @@ print("Highest Order Revenue :",df["Revenue"].max())  # Display the highest orde
 print("Lowest Order Revenue :",df["Revenue"].min())  # Display the lowest order revenue across all categories
 print("Total Orders :",df["OrderID"].nunique())  # Display the total number of unique orders across all categories
 
+
+
+### Data Visualization using pandas ###
+print("-----Data Visualization using pandas-----")
+
+
+# import matplotlib.pyplot as plt
+# df.groupby("Product")["Revenue"].sum().plot(kind = "bar",title = "Product Wise Revenue",xlabel = "Product",ylabel = "Revenue")
+# plt.show()
+
+
+
+#Concanating dataframes
+
+group1 = pd.DataFrame({
+    "Name" : [",Swara", "Bharat"],
+    "Marks" : [85,78]
+})
+
+group2 = pd.DataFrame({
+    "Name" : [",Charu", "Dev"],
+    "Marks" : [65,95]
+})
+
+combined=pd.concat(
+    [group1,group2],
+    ignore_index=True
+)
+print(combined)
 print("-------------------------------------------------------")
+
+
+
+# Merging two dataframes 
+student=pd.DataFrame({
+    "Rno":[101,102,103],
+    "Name" : ["Ashish","Charu","Dev"]
+})
+marks = pd.DataFrame({
+    "Rno":[101,102,103],
+    "Python":[78,65,85],
+    "DSA":[87,84,85],
+    "ADBMS":[85,86,87],
+    "NT":[74,65,89]
+})
+result=pd.merge(
+    student,
+    marks,
+    on="Rno"
+)
+print(result)
+print("-------------------------------------------------------")
+
+
+
+sensor_data = pd.DataFrame({
+    "Date" : [
+        "2024-01-01",
+        "2024-01-02",
+        "2024-01-03"],
+    "Temperature" : [25, 28, 30],
+    "Humidity" : [60, 65, 70]
+})
+
+sensor_data["Date"] = pd.to_datetime(sensor_data["Date"])  # Convert the 'Date' column to datetime format
+print(sensor_data)  # Display the DataFrame with the converted 'Date' column
+print("-------------------------------------------------------")
+
+
+# Extract date components 
+sensor_data["Day"]=sensor_data["Date"].dt.day
+sensor_data["Hour"]=sensor_data["Date"].dt.hour
+sensor_data["Month"]=sensor_data["Date"].dt.month
+sensor_data["Year"]=sensor_data["Date"].dt.year
+print(sensor_data)  # Display the DataFrame with the extracted day, hour, month, and year from the 'Date' column
+print("-------------------------------------------------------")
+
