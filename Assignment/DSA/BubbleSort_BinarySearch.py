@@ -51,6 +51,6 @@ key = int(input("Enter element to search: "))
 result = Binary_Search(arr, key)
 
 if result != -1:
-    print("Element found at position:", result + 1)
+    print("Element found at index:", result,"and position:", result + 1)
 else:
     print("Element not found")
